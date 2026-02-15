@@ -1,0 +1,13 @@
+# Core dependencies for ManiSkill custom task development
+mani_skill>=3.0.0
+gymnasium>=0.29.0
+torch>=2.0.0
+numpy>=1.24.0
+sapien>=3.0.0
+
+# Utilities
+transforms3d>=0.4.1
+pyyaml>=6.0
+
+# Testing
+pytest>=7.0.0

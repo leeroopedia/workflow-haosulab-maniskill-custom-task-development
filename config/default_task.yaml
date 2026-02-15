@@ -1,0 +1,47 @@
+# Default configuration for custom ManiSkill task development.
+#
+# This file documents the key parameters available when creating and
+# running custom tasks. Copy and modify for your specific task.
+
+# ─── Environment ─────────────────────────────────────────────────
+environment:
+  env_id: "PushSphere-v1"      # Registered environment ID
+  max_episode_steps: 100        # Steps before truncation
+  robot_uids: "panda"           # Robot: "panda", "fetch", etc.
+  robot_init_qpos_noise: 0.02   # Joint position noise at reset
+
+# ─── Simulation ──────────────────────────────────────────────────
+simulation:
+  sim_backend: "auto"           # "auto", "cpu", or "gpu"
+  num_envs: 1                   # Parallel environments (>1 uses GPU)
+  render_mode: "rgb_array"      # "human", "rgb_array", or null
+
+# ─── Observation ─────────────────────────────────────────────────
+observation:
+  obs_mode: "state"             # "state", "state_dict", "rgbd", "pointcloud"
+  camera_width: 128
+  camera_height: 128
+  camera_fov: 1.5708            # pi/2 radians
+
+# ─── Control ─────────────────────────────────────────────────────
+control:
+  control_mode: null             # null = env default; "pd_joint_delta_pos", etc.
+
+# ─── Reward ──────────────────────────────────────────────────────
+reward:
+  reward_mode: "dense"           # "dense", "normalized_dense", "sparse"
+  reaching_temperature: 5.0      # tanh sharpness for reaching reward
+  placement_temperature: 5.0     # tanh sharpness for placement reward
+  success_bonus: 3.0             # Flat bonus on task success
+
+# ─── Validation ──────────────────────────────────────────────────
+validation:
+  cpu_steps: 50                  # Steps for CPU backend test
+  gpu_envs: 16                   # Envs for GPU backend test
+  gpu_steps: 50                  # Steps for GPU backend test
+  seed: 42
+
+# ─── GPU Memory (tune these for complex scenes) ─────────────────
+gpu_memory:
+  found_lost_pairs_capacity: 33554432   # 2^25
+  max_rigid_patch_count: 262144         # 2^18
